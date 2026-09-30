@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axyra | Tu negocio en piloto automático</title>
+    <meta name="description" content="Chatbots con IA, páginas web, automatizaciones, Excel y Power BI para negocios en Medellín y toda Colombia.">
+    <meta property="og:title" content="Axyra | Tu negocio en piloto automático">
+    <meta property="og:description" content="Chatbots con IA, páginas web, automatizaciones y tableros para que tu negocio venda y funcione solo.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#061633">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='40 18 300 324'%3E%3Cpath fill='%230A2A66' d='M58 330 163 28h42l60 132-50 35-32-62-75 197z'/%3E%3Cpath fill='%232D97FD' d='M90 330 266 197c9-7 19-4 23 6l44 127h-58l-32-60-83 60z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-950: #061633;
+            --navy-900: #0A2350;
+            --navy-800: #0A2A66;
+            --blue-500: #2D97FD;
+            --blue-400: #5AAEFF;
+            --blue-50: #EEF6FF;
+            --ink: #0E1B33;
+            --muted: #5A6780;
+            --line: #DCE5F2;
+            --white: #FFFFFF;
+            --whatsapp: #25D366;
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: inherit; }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+        /* ---------- Header ---------- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(6, 22, 51, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 2px;
+        }
+
+        .brand svg { width: 34px; height: 34px; }
+
+        nav { display: flex; align-items: center; gap: 28px; }
+
+        nav a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover { color: var(--white); }
+
+        .nav-cta {
+            background: var(--blue-500);
+            color: var(--white) !important;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 500;
+        }
+
+        .nav-cta:hover { background: var(--blue-400); }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+        .btn-primary {
+            background: var(--blue-500);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(45, 151, 253, 0.35);
+        }
+
+        .btn-primary:hover { background: var(--blue-400); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border-color: rgba(255,255,255,0.35);
+        }
+
+        .btn-outline:hover { border-color: var(--white); }
+
+        .btn-whatsapp { background: var(--whatsapp); color: #062B16; }
+
+        .btn-block { width: 100%; }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: var(--navy-950);
+            color: var(--white);
+            padding: 96px 0 104px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 620px;
+            height: 620px;
+            right: -180px;
+            top: -200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(45,151,253,0.28) 0%, rgba(10,42,102,0.35) 45%, transparent 70%);
+        }
+
+        .hero-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--blue-500);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            line-height: 1.12;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span { color: var(--blue-500); }
+
+        .hero p {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.82);
+            max-width: 540px;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+        .hero-logo {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-logo svg {
+            width: min(320px, 80%);
+            height: auto;
+            filter: drop-shadow(0 20px 50px rgba(45,151,253,0.35));
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-top: 36px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .hero-tags span::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: var(--blue-500);
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* ---------- Sections ---------- */
+        .section { padding: 88px 0; }
+
+        .section-alt { background: var(--blue-50); }
+
+        .section-head { max-width: 640px; margin-bottom: 48px; }
+
+        .section-head h2 {
+            font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-head p { color: var(--muted); font-size: 1.05rem; }
+
+        /* ---------- Services ---------- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue-500);
+            box-shadow: 0 16px 40px rgba(10, 42, 102, 0.12);
+        }
+
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--blue-50);
+            color: var(--navy-800);
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+        }
+
+        .service-icon svg { width: 24px; height: 24px; }
+
+        .service-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+
+        .service-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; flex-grow: 1; }
+
+        .service-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        .price-from { font-size: 0.8rem; color: var(--muted); line-height: 1.2; }
+
+        .price-from strong { display: block; font-size: 1.15rem; color: var(--navy-800); }
+
+        .service-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--blue-500);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .service-link:hover { text-decoration: underline; }
+
+        /* ---------- Pricing ---------- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .plan {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+        }
+
+        .plan.featured {
+            background: var(--navy-900);
+            color: var(--white);
+            border-color: var(--navy-900);
+            box-shadow: 0 20px 50px rgba(6, 22, 51, 0.3);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -13px;
+            left: 28px;
+            background: var(--blue-500);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .plan h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; }
+
+        .plan-price { font-size: 2rem; font-weight: 700; color: var(--navy-800); margin-top: 12px; line-height: 1.1; }
+
+        .plan.featured .plan-price { color: var(--white); }
+
+        .plan-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+
+        .plan.featured .plan-sub { color: rgba(255,255,255,0.65); }
+
+        .plan ul { list-style: none; margin-bottom: 28px; flex-grow: 1; }
+
+        .plan li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .plan li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--blue-500) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 10px no-repeat;
+        }
+
+        .plan .btn { width: 100%; }
+
+        .plan:not(.featured) .btn {
+            background: var(--blue-50);
+            color: var(--navy-800);
+            box-shadow: none;
+        }
+
+        .plan:not(.featured) .btn:hover { background: #DDEBFF; }
+
+        .price-table-wrap { margin-top: 48px; overflow-x: auto; }
+
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            font-size: 0.95rem;
+        }
+
+        .price-table th {
+            text-align: left;
+            background: var(--navy-950);
+            color: var(--white);
+            font-weight: 500;
+            padding: 14px 18px;
+        }
+
+        .price-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+
+        .price-table tr:last-child td { border-bottom: none; }
+
+        .price-table td:first-child { font-weight: 600; }
+
+        .note {
+            margin-top: 24px;
+            padding: 18px 22px;
+            background: var(--white);
+            border-left: 4px solid var(--blue-500);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .note strong { color: var(--ink); }
+
+        /* ---------- Steps ---------- */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            counter-reset: step;
+        }
+
+        .step {
+            counter-increment: step;
+            padding: 24px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+        }
+
+        .step::before {
+            content: counter(step);
+            display: grid;
+            place-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--navy-800);
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .step h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+
+        .step p { font-size: 0.92rem; color: var(--muted); }
+
+        /* ---------- FAQ ---------- */
+        .faq { max-width: 780px; }
+
+        .faq details {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            padding: 0 22px;
+        }
+
+        .faq summary {
+            cursor: pointer;
+            list-style: none;
+            padding: 18px 0;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .faq summary::-webkit-details-marker { display: none; }
+
+        .faq summary::after {
+            content: "+";
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: var(--blue-500);
+            transition: transform 0.2s;
+        }
+
+        .faq details[open] summary::after { transform: rotate(45deg); }
+
+        .faq details p { padding-bottom: 18px; color: var(--muted); }
+
+        /* ---------- Contact ---------- */
+        .contact {
+            background: var(--navy-950);
+            color: var(--white);
+        }
+
+        .contact .section-head p { color: rgba(255,255,255,0.75); }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-list { display: grid; gap: 14px; }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: var(--radius);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            text-decoration: none;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .contact-item:hover { background: rgba(45,151,253,0.14); border-color: rgba(45,151,253,0.5); }
+
+        .contact-item .ci-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--blue-500);
+            flex-shrink: 0;
+        }
+
+        .contact-item .ci-icon svg { width: 22px; height: 22px; }
+
+        .contact-item small { display: block; font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+        .contact-item span { font-weight: 500; word-break: break-word; }
+
+        .contact-meta { margin-top: 20px; font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+        form.contact-form {
+            background: var(--white);
+            color: var(--ink);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .form-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; }
+
+        .form-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; }
+
+        .field { margin-bottom: 16px; }
+
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 6px; }
+
+        input, select, textarea {
+            width: 100%;
+            font-family: inherit;
+            font-size: 16px; /* evita el zoom automático en iPhone */
+            color: var(--ink);
+            padding: 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #F8FAFD;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea { resize: vertical; min-height: 110px; }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--blue-500);
+            box-shadow: 0 0 0 3px rgba(45,151,253,0.2);
+            background: var(--white);
+        }
+
+        .field.invalid input,
+        .field.invalid select,
+        .field.invalid textarea { border-color: #E5484D; }
+
+        .error-msg { display: none; font-size: 0.8rem; color: #D1343A; margin-top: 4px; }
+
+        .field.invalid .error-msg { display: block; }
+
+        .form-actions { display: grid; gap: 10px; margin-top: 8px; }
+
+        .btn-mail {
+            background: transparent;
+            color: var(--navy-800);
+            border-color: var(--line);
+        }
+
+        .btn-mail:hover { border-color: var(--navy-800); }
+
+        .form-status {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #E8F8EE;
+            color: #11643A;
+            font-size: 0.9rem;
+        }
+
+        .form-status.show { display: block; }
+
+        /* ---------- Footer ---------- */
+        footer {
+            background: #030D20;
+            color: rgba(255,255,255,0.6);
+            padding: 32px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .footer-inner .brand { font-size: 1rem; }
+
+        .footer-inner .brand svg { width: 26px; height: 26px; }
+
+        /* ---------- Floating WhatsApp ---------- */
+        .wa-float {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            z-index: 60;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: var(--whatsapp);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            transition: transform 0.2s;
+        }
+
+        .wa-float:hover { transform: scale(1.08); }
+
+        .wa-float svg { width: 30px; height: 30px; }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            .hero-inner, .contact-grid { grid-template-columns: 1fr; }
+            .hero-logo { display: none; }
+            .pricing-grid { grid-template-columns: 1fr; gap: 28px; }
+            .steps { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 640px) {
+            nav a:not(.nav-cta) { display: none; }
+            .hero { padding: 64px 0 72px; }
+            .hero-buttons .btn { width: 100%; }
+            .section { padding: 64px 0; }
+            .steps { grid-template-columns: 1fr; }
+            .field-row { grid-template-columns: 1fr; gap: 0; }
+            form.contact-form { padding: 24px 20px; }
+            .price-table { font-size: 0.85rem; }
+            .price-table th, .price-table td { padding: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Logo reutilizable -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="axyra-logo" viewBox="40 18 300 324">
+            <path fill="#0A2A66" d="M58 330 163 28h42l60 132-50 35-32-62-75 197z"/>
+            <path fill="#2D97FD" d="M90 330 266 197c9-7 19-4 23 6l44 127h-58l-32-60-83 60z"/>
+        </symbol>
+        <symbol id="axyra-logo-light" viewBox="40 18 300 324">
+            <path fill="#FFFFFF" d="M58 330 163 28h42l60 132-50 35-32-62-75 197z"/>
+            <path fill="#2D97FD" d="M90 330 266 197c9-7 19-4 23 6l44 127h-58l-32-60-83 60z"/>
+        </symbol>
+        <symbol id="icon-wa" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.63l6.02-1.58a11.33 11.33 0 0 0 5.44 1.39h.01c6.26 0 11.36-5.1 11.36-11.37 0-3.03-1.18-5.89-3.32-8.03z"/>
+        </symbol>
+    </svg>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#inicio" class="brand" aria-label="Axyra, ir al inicio">
+                <svg><use href="#axyra-logo-light"/></svg>
+                AXYRA
+            </a>
+            <nav>
+                <a href="#servicios">Servicios</a>
+                <a href="#precios">Precios</a>
+                <a href="#proceso">Cómo trabajamos</a>
+                <a href="#contacto" class="nav-cta">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container hero-inner">
+                <div>
+                    <span class="eyebrow">Medellín · Toda Colombia</span>
+                    <h1>Tu negocio en <span>piloto automático</span></h1>
+                    <p>Chatbots con IA, páginas web y automatizaciones que atienden, venden y organizan tu negocio, incluso mientras descansas.</p>
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="#contacto">Cotizar mi proyecto</a>
+                        <a class="btn btn-outline" href="#servicios">Ver servicios</a>
+                    </div>
+                    <div class="hero-tags">
+                        <span>Chatbots con IA</span>
+                        <span>Páginas web</span>
+                        <span>Automatizaciones</span>
+                        <span>Excel y Power BI</span>
+                    </div>
+                </div>
+                <div class="hero-logo" aria-hidden="true">
+                    <svg><use href="#axyra-logo-light"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="servicios">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Servicios</span>
+                    <h2>Todo lo que tu negocio necesita para vender más</h2>
+                    <p>Trabajamos a la medida: eliges lo que necesitas y pagas solo por eso. Los precios son de arranque y el valor final depende del alcance.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/></svg></div>
+                        <h3>Chatbot con IA</h3>
+                        <p>Responde a tus clientes al instante en WhatsApp, Instagram y Facebook, 24/7. Entiende fotos y audios, y te avisa cuando hay una venta.</p>
+                        <div class="service-foot">
+                            <div class="price-from">Desde<strong>$600.000</strong></div>
+                            <a class="service-link" href="#contacto" data-service="Chatbot con IA">Cotizar →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div>
+                        <h3>Chatbot básico</h3>
+                        <p>Menú automático, horarios, ubicación y catálogo. Ideal para negocios que están empezando.</p>
+                        <div class="service-foot">
+                            <div class="price-from">Desde<strong>$250.000</strong></div>
+                            <a class="service-link" href="#contacto" data-service="Chatbot básico">Cotizar →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+                        <h3>Página web</h3>
+                        <p>Presencia profesional, rápida en el celular, con botón directo a tu WhatsApp y lista para anuncios.</p>
+                        <div class="service-foot">
+                            <div class="price-from">Desde<strong>$350.000</strong></div>
+                            <a class="service-link" href="#contacto" data-service="Página web">Cotizar →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 8.5H7.5L6 6zM6 6 5 3H2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="18" cy="19.5" r="1.5"/></svg></div>
+                        <h3>Tienda online</h3>
+                        <p>Catálogo con carrito, pagos en línea o contra entrega y gestión de pedidos.</p>
+                        <div class="service-foot">
+                            <div class="price-from">Desde<strong>$1.500.000</strong></div>
+                            <a class="service-link" href="#contacto" data-service="Tienda online">Cotizar →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></div>
+                        <h3>Sistemas a medida</h3>
+                        <p>Reservas y citas, inventario, control de acceso con NFC y paneles administrativos con reportes.</p>
+                        <div class="service-foot">
+                            <div class="price-from">Desde<strong>$1.200.000</strong></div>
+                            <a class="service-link" href="#contacto" data-service="Sistema a medida">Cotizar →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+                        <h3>Automatizaciones</h3>
+                        <p>Tareas que se hacen solas: avisos, reportes diarios, registro de pedidos y conexión entre apps.</p>
+                        <div class="service-foot">
+                            <div class="price-from">Desde<strong>$250.000</strong></div>
+                            <a class="service-link" href="#contacto" data-service="Automatizaciones">Cotizar →</a>
+                        </div>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+                        <h3>Excel y Power BI</h3>
+                        <p>Plantillas de ventas, inventario y márgenes; tableros con los números reales de tu negocio.</p>
+                        <div class="service-foot">
+                            <div class="price-from">Desde<strong>$120.000</strong></div>
+                            <a class="service-link" href="#contacto" data-service="Excel y Power BI">Cotizar →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="precios">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Precios de lanzamiento</span>
+                    <h2>Empieza con lo que necesitas</h2>
+                    <p>Precios en pesos colombianos. Puedes empezar con lo básico y crecer después.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <div class="plan">
+                        <h3>Chatbot Básico</h3>
+                        <div class="plan-price">$250.000</div>
+                        <div class="plan-sub">instalación + $60.000/mes</div>
+                        <ul>
+                            <li>Menú automático</li>
+                            <li>Horarios y ubicación</li>
+                            <li>Catálogo en imagen</li>
+                            <li>Respuestas fijas</li>
+                        </ul>
+                        <a class="btn" href="#contacto" data-service="Chatbot básico">Lo quiero</a>
+                    </div>
+
+                    <div class="plan featured">
+                        <span class="plan-badge">Más popular</span>
+                        <h3>Chatbot con IA</h3>
+                        <div class="plan-price">$600.000</div>
+                        <div class="plan-sub">instalación + $150.000/mes</div>
+                        <ul>
+                            <li>Todo lo del plan básico</li>
+                            <li>Inteligencia artificial</li>
+                            <li>Reconoce fotos y entiende audios</li>
+                            <li>Español e inglés</li>
+                            <li>Avisos a tu WhatsApp</li>
+                            <li>Panel web de chats y pedidos</li>
+                        </ul>
+                        <a class="btn btn-primary" href="#contacto" data-service="Chatbot con IA">Lo quiero</a>
+                    </div>
+
+                    <div class="plan">
+                        <h3>Chatbot Completo</h3>
+                        <div class="plan-price">$1.000.000</div>
+                        <div class="plan-sub">instalación + $220.000/mes</div>
+                        <ul>
+                            <li>Todo lo del plan IA</li>
+                            <li>Instagram y Facebook</li>
+                            <li>Gestión de pedidos</li>
+                            <li>Varios asesores</li>
+                            <li>Informes de conversaciones</li>
+                        </ul>
+                        <a class="btn" href="#contacto" data-service="Chatbot completo">Lo quiero</a>
+                    </div>
+                </div>
+
+                <div class="price-table-wrap">
+                    <table class="price-table">
+                        <thead>
+                            <tr><th>Páginas web y sistemas</th><th>Pago único desde</th><th>Mantenimiento opcional</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Landing (una sección)</td><td>$350.000</td><td>$40.000/mes</td></tr>
+                            <tr><td>Web completa</td><td>$800.000</td><td>$60.000/mes</td></tr>
+                            <tr><td>Tienda online</td><td>$1.500.000</td><td>$100.000/mes</td></tr>
+                            <tr><td>Sistema a medida</td><td>$1.200.000</td><td>Según alcance</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note">
+                    <strong>Combo web + chatbot con IA:</strong> 15% de descuento en la instalación de ambos. La mensualidad del chatbot cubre servidor, mantenimiento, cambios de precios y productos, y soporte.
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="proceso">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Cómo trabajamos</span>
+                    <h2>De la primera llamada a tu negocio funcionando</h2>
+                    <p>Un chatbot queda listo en 5 a 10 días y una landing en una semana, desde que tenemos la información de tu negocio.</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <h3>Llamada gratis</h3>
+                        <p>20 minutos para entender cómo vendes y qué quieres lograr.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Propuesta a tu medida</h3>
+                        <p>Plan, precio y fecha de entrega por escrito. Anticipo del 50%.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Configuración y pruebas</h3>
+                        <p>Todo queda a tu nombre. Probamos contigo y ajustamos lo necesario.</p>
+                    </div>
+                    <div class="step">
+                        <h3>Entrega y acompañamiento</h3>
+                        <p>Te capacitamos y seguimos contigo para actualizar y dar soporte.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="faq">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Preguntas frecuentes</span>
+                    <h2>Lo que más nos preguntan</h2>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary>¿Necesito otro número de WhatsApp?</summary>
+                        <p>Se recomienda una línea solo para el bot. Tu número personal sigue igual y ahí te llegan los avisos.</p>
+                    </details>
+                    <details>
+                        <summary>¿El bot puede inventar precios?</summary>
+                        <p>No. Solo usa la información que tú apruebas; si no sabe algo, te avisa.</p>
+                    </details>
+                    <details>
+                        <summary>¿Y si el cliente quiere hablar con una persona?</summary>
+                        <p>Te avisamos al instante con el link de su chat, y el bot se pausa cuando respondes tú.</p>
+                    </details>
+                    <details>
+                        <summary>¿Las cuentas quedan a mi nombre?</summary>
+                        <p>Sí: el número, la cuenta de Meta, el dominio y la página son tuyos.</p>
+                    </details>
+                    <details>
+                        <summary>¿Sirve para mi negocio?</summary>
+                        <p>Sí, para cualquier negocio que reciba preguntas por WhatsApp: tiendas, restaurantes, barberías, consultorios, inmobiliarias y servicios.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact" id="contacto">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Contacto</span>
+                    <h2>¿Listo para poner tu negocio en piloto automático?</h2>
+                    <p>Escríbenos y agendamos una llamada gratis de 20 minutos para entender tu negocio.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div>
+                        <div class="contact-list">
+                            <a class="contact-item" href="https://wa.me/573187249579?text=Hola%20Axyra%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener">
+                                <div class="ci-icon" style="background:var(--whatsapp);color:#062B16"><svg><use href="#icon-wa"/></svg></div>
+                                <div><small>WhatsApp</small><span>318 724 9579</span></div>
+                            </a>
+                            <a class="contact-item" href="mailto:axyra.app@gmail.com?subject=Informaci%C3%B3n%20sobre%20servicios%20Axyra">
+                                <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+                                <div><small>Correo</small><span>axyra.app@gmail.com</span></div>
+                            </a>
+                            <a class="contact-item" href="https://www.instagram.com/axyra.platform/" target="_blank" rel="noopener">
+                                <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></div>
+                                <div><small>Instagram</small><span>@axyra.platform</span></div>
+                            </a>
+                        </div>
+                        <p class="contact-meta">Medellín, Colombia · Atención en todo el país</p>
+                    </div>
+
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-title">Cuéntanos qué necesitas</div>
+                        <p class="form-desc">Te respondemos lo antes posible con una propuesta a tu medida.</p>
+
+                        <div class="field-row">
+                            <div class="field">
+                                <label for="name">Nombre *</label>
+                                <input id="name" name="name" type="text" autocomplete="name" required>
+                                <div class="error-msg">Escribe tu nombre.</div>
+                            </div>
+                            <div class="field">
+                                <label for="business">Negocio</label>
+                                <input id="business" name="business" type="text" autocomplete="organization" placeholder="Ej: Barbería El Estilo">
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="service">Servicio de interés *</label>
+                            <select id="service" name="service" required>
+                                <option value="">Selecciona una opción</option>
+                                <option>Chatbot con IA</option>
+                                <option>Chatbot básico</option>
+                                <option>Chatbot completo</option>
+                                <option>Página web</option>
+                                <option>Tienda online</option>
+                                <option>Sistema a medida</option>
+                                <option>Automatizaciones</option>
+                                <option>Excel y Power BI</option>
+                                <option>No estoy seguro, quiero asesoría</option>
+                            </select>
+                            <div class="error-msg">Selecciona un servicio.</div>
+                        </div>
+
+                        <div class="field">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" name="message" required placeholder="Cuéntanos un poco sobre tu negocio y lo que quieres lograr"></textarea>
+                            <div class="error-msg">Escribe un mensaje corto.</div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-whatsapp btn-block" data-channel="whatsapp">
+                                <svg><use href="#icon-wa"/></svg>
+                                Enviar por WhatsApp
+                            </button>
+                            <button type="submit" class="btn btn-mail btn-block" data-channel="email">Enviar por correo</button>
+                        </div>
+                        <div class="form-status" id="formStatus" role="status"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a href="#inicio" class="brand"><svg><use href="#axyra-logo-light"/></svg>AXYRA</a>
+            <p>&copy; <span id="year">2026</span> Axyra · Tu negocio en piloto automático</p>
+        </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/573187249579?text=Hola%20Axyra%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" style="color:#fff">
+        <svg><use href="#icon-wa"/></svg>
+    </a>
+
+    <script>
+        const WHATSAPP_NUMBER = '573187249579';
+        const EMAIL = 'axyra.app@gmail.com';
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Los botones "Cotizar" / "Lo quiero" preseleccionan el servicio en el formulario
+        const serviceSelect = document.getElementById('service');
+        document.querySelectorAll('[data-service]').forEach(link => {
+            link.addEventListener('click', () => {
+                serviceSelect.value = link.dataset.service;
+                serviceSelect.closest('.field').classList.remove('invalid');
+            });
+        });
+
+        // Formulario de contacto: arma el mensaje y lo abre en WhatsApp o en el correo
+        const form = document.getElementById('contactForm');
+        const status = document.getElementById('formStatus');
+
+        function validate() {
+            let ok = true;
+            ['name', 'service', 'message'].forEach(id => {
+                const el = document.getElementById(id);
+                const valid = el.value.trim().length > 0;
+                el.closest('.field').classList.toggle('invalid', !valid);
+                if (!valid && ok) { el.focus(); ok = false; }
+            });
+            return ok;
+        }
+
+        form.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('input', () => el.closest('.field').classList.remove('invalid'));
+        });
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            if (!validate()) return;
+
+            const name = form.name.value.trim();
+            const business = form.business.value.trim();
+            const service = form.service.value;
+            const message = form.message.value.trim();
+
+            const lines = [
+                'Hola Axyra, quiero información sobre sus servicios.',
+                '',
+                'Nombre: ' + name,
+                business ? 'Negocio: ' + business : null,
+                'Servicio: ' + service,
+                '',
+                message
+            ].filter(l => l !== null).join('\n');
+
+            const channel = e.submitter ? e.submitter.dataset.channel : 'whatsapp';
+
+            if (channel === 'email') {
+                const subject = 'Solicitud de ' + service + ' - ' + name;
+                window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines);
+                status.textContent = 'Abrimos tu aplicación de correo con el mensaje listo. Solo presiona enviar.';
+            } else {
+                const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines);
+                const win = window.open(url, '_blank');
+                if (!win) window.location.href = url;
+                status.textContent = 'Abrimos WhatsApp con tu mensaje listo. Solo presiona enviar.';
+            }
+            status.classList.add('show');
+        });
+    </script>
+</body>
+</html>
