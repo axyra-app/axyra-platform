@@ -50,8 +50,8 @@ function pickPublicReply(commentId) {
   return PUBLIC_REPLIES[hash % PUBLIC_REPLIES.length];
 }
 
-async function callInstagramGraph(path, token, payload) {
-  const url = `https://graph.instagram.com/${GRAPH_VERSION}/${path}`;
+async function callMetaGraph(host, path, token, payload) {
+  const url = `https://${host}/${GRAPH_VERSION}/${path}`;
   const response = await fetch(url, {
     method: "POST",
     headers: {
@@ -63,7 +63,7 @@ async function callInstagramGraph(path, token, payload) {
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    console.error(`[IG Webhook] Error en ${path}:`, response.status, data);
+    console.error(`[IG Webhook] Error en ${host}/${path}:`, response.status, data);
   }
   return { ok: response.ok, status: response.status, data };
 }
@@ -110,9 +110,13 @@ module.exports = async function handler(req, res) {
       }
     }
 
+    const isFacebookToken = accessToken.startsWith("EAA");
+    const graphHost = isFacebookToken ? "graph.facebook.com" : "graph.instagram.com";
     const entries = Array.isArray(body && body.entry) ? body.entry : [];
 
     for (const entry of entries) {
+      const entryId = entry && entry.id ? String(entry.id) : "me";
+      const dmTarget = isFacebookToken ? `${entryId}/messages` : "me/messages";
       const changes = Array.isArray(entry && entry.changes) ? entry.changes : [];
 
       for (const change of changes) {
@@ -129,15 +133,15 @@ module.exports = async function handler(req, res) {
         const flow = findMatchingFlow(text);
         if (!flow) continue;
 
-        console.log(`[IG Webhook] Match de @${username} en comentario ${commentId}`);
+        console.log(`[IG Webhook] Match de @${username} en comentario ${commentId} (${graphHost})`);
 
         // A) Respuesta pública al comentario
-        await callInstagramGraph(`${commentId}/replies`, accessToken, {
+        await callMetaGraph(graphHost, `${commentId}/replies`, accessToken, {
           message: pickPublicReply(commentId),
         });
 
         // B) Mensaje directo privado (Private Reply oficial de Instagram)
-        await callInstagramGraph("me/messages", accessToken, {
+        await callMetaGraph(graphHost, dmTarget, accessToken, {
           recipient: { comment_id: commentId },
           message: { text: flow.dmText },
         });
